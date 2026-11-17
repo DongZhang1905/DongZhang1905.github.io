@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import CitationChart from "./citation-chart";
 
 type Language = "en" | "zh";
 
 const copy = {
   en: {
-    nav: { about: "About", research: "Research", education: "Education", contact: "Contact" },
+    nav: { about: "About", research: "Research", education: "Education", publications: "Publications", contact: "Contact" },
     switchLabel: "切换到中文", switchText: "中文", themeLabel: "Switch color theme", skip: "Skip to content",
     role: "Undergraduate Student in Physics",
     institution: "Department of Physics, Tianjin University", email: "Email",
@@ -19,15 +20,13 @@ const copy = {
     embodiedTitle: "Embodied Intelligence", embodiedBody: "Exploring the connection between perception, action, and learning through interaction with the physical world.",
     educationTitle: "Education", university: "Tianjin University", period: "2023 — Present",
     degree: "B.Sc. candidate in Physics", educationNote: "Department of Physics · Tianjin, China",
-    workNote: "Public entries will be added here when available.",
     publicationsTitle: "Publications", preprint: "Preprint",
     paperSummary: "A Mathematica package for tree-level cosmological correlators, based on recursive reduction and dlog-form differential equations.",
-    projectsTitle: "Projects", projectsNote: "Selected research and open-source projects will be added here.",
     contactTitle: "Get in touch", contactNote: "You can reach me by email.",
     footer: "Academic homepage", inspired: "Design inspired by al-folio",
   },
   zh: {
-    nav: { about: "主页", research: "研究方向", education: "教育经历", contact: "联系" },
+    nav: { about: "主页", research: "研究方向", education: "教育经历", publications: "论文", contact: "联系" },
     switchLabel: "Switch to English", switchText: "EN", themeLabel: "切换明暗主题", skip: "跳转到正文",
     role: "物理系本科生", institution: "天津大学物理系", email: "邮箱",
     illustrationAlt: "一位好奇的机器人在书本、古典雕像和星空窗景旁阅读。",
@@ -38,10 +37,8 @@ const copy = {
     embodiedTitle: "具身智能", embodiedBody: "探索感知、行动与学习之间的联系，以及智能如何在与物理世界的交互中形成。",
     educationTitle: "教育经历", university: "天津大学", period: "2023 — 至今",
     degree: "物理学学士在读", educationNote: "物理系 · 中国天津",
-    workNote: "公开成果将在此更新。",
     publicationsTitle: "论文", preprint: "预印本",
     paperSummary: "基于递归约化与 dlog 形式微分方程，自动计算树级 de Sitter 宇宙学关联函数的 Mathematica 工具包。",
-    projectsTitle: "项目", projectsNote: "研究项目与开源项目将在整理后更新于此。",
     contactTitle: "联系我", contactNote: "欢迎通过邮件联系。", footer: "学术主页", inspired: "设计参考 al-folio",
   },
 } as const;
@@ -67,7 +64,7 @@ export default function Home() {
             <span className="wordmark-dot" aria-hidden="true" /><strong>Dong</strong> Zhang
           </a>
           <nav className="nav-links" aria-label={language === "zh" ? "主导航" : "Primary navigation"}>
-            <a href="#about">{t.nav.about}</a><a href="#research">{t.nav.research}</a><a href="#education">{t.nav.education}</a><a href="#contact">{t.nav.contact}</a>
+            <a href="#about">{t.nav.about}</a><a href="#research">{t.nav.research}</a><a href="#education">{t.nav.education}</a><a href="#publications">{t.nav.publications}</a><a href="#contact">{t.nav.contact}</a>
           </nav>
           <div className="header-controls">
             <button className="language-switch" type="button" aria-label={t.switchLabel}
@@ -145,18 +142,7 @@ export default function Home() {
               </div>
             </div>
           </article>
-        </section>
-        <section className="work-section" aria-label={t.projectsTitle}>
-          <details className="work-details">
-            <summary>
-              <span className="section-index" aria-hidden="true">04</span>
-              <span className="work-summary"><span className="work-title">{t.projectsTitle}</span><span className="work-note">{t.workNote}</span></span>
-              <span className="disclosure-mark" aria-hidden="true">+</span>
-            </summary>
-            <div className="work-entries">
-              <div id="projects"><p>{t.projectsNote}</p></div>
-            </div>
-          </details>
+          <CitationChart language={language} />
         </section>
         <section className="contact-section" id="contact" aria-labelledby="contact-title">
           <div><h2 id="contact-title">{t.contactTitle}<span aria-hidden="true">.</span></h2><p>{t.contactNote}</p></div>

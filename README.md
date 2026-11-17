@@ -21,7 +21,8 @@ Jekyll installation or a fork of its runtime.
 - Contact navigation linking directly to the contact section.
 - A visible publications section featuring the MadStree preprint, complete
   authorship, a bilingual summary, and arXiv / PDF links.
-- A collapsed projects section until public entries are ready.
+- A yearly citation chart with paper count, total citations, h-index, update date,
+  and links to the owner's INSPIRE and Google Scholar profiles.
 - Responsive navigation and layouts for desktop and mobile.
 - Native fragment navigation and browser scroll restoration for this static,
   single-page deployment; fragment history does not invoke the RSC router.
@@ -57,6 +58,24 @@ exports in one step.
 The included GitHub Actions workflow runs on pushes to `main` and publishes
 `docs/` to [dongzhang1905.github.io](https://dongzhang1905.github.io/).
 GitHub Pages must use **GitHub Actions** as its build source.
+
+### Citation updates
+
+The deployment workflow also runs every Monday at 00:00 UTC (08:00 Beijing
+time; GitHub may delay scheduled runs). Before each deployment,
+`node scripts/update-citations.mjs` retrieves papers for the INSPIRE author
+identifier `D.Zhang.61`, follows all pages of their citing papers, and writes
+`app/citations.json` for that build. Citation counts include self-citations and
+are grouped by the earliest year of each citing paper. A paper citing two of
+the author's papers contributes one citation to each. The h-index uses the
+same retrieved citation records. Google Scholar is a profile link; the displayed
+statistics use INSPIRE.
+
+The update date records the successful retrieval date in Beijing time. Failed
+retrievals stop the deployment, retaining the previously published page and
+date. Weekly data is included in the deployed artifact without a bot commit;
+the checked-in JSON is the initial snapshot. Run the same command locally to
+refresh that snapshot, or use **Run workflow** to update the live site now.
 
 ## Visitor analytics
 
