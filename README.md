@@ -61,7 +61,7 @@ GitHub Pages must use **GitHub Actions** as its build source.
 
 ### Citation updates
 
-The deployment workflow also runs every Monday at 00:00 UTC (08:00 Beijing
+The deployment workflow also runs daily at 00:00 UTC (08:00 Beijing
 time; GitHub may delay scheduled runs). Before each deployment,
 `node scripts/update-citations.mjs` retrieves papers for the INSPIRE author
 identifier `Dong.Zhang.1`, follows all pages of their citing papers, and writes
@@ -73,7 +73,7 @@ statistics use INSPIRE.
 
 The update date records the successful retrieval date in Beijing time. Failed
 retrievals stop the deployment, retaining the previously published page and
-date. Weekly data is included in the deployed artifact without a bot commit;
+date. Refreshed data is included in the deployed artifact without a bot commit;
 the checked-in JSON is the initial snapshot. Run the same command locally to
 refresh that snapshot, or use **Run workflow** to update the live site now.
 

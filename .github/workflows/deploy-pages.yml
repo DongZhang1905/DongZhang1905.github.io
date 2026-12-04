@@ -5,8 +5,8 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    # Monday 08:00 Asia/Shanghai (GitHub schedules run in UTC).
-    - cron: "0 0 * * 1"
+    # Daily at 08:00 Asia/Shanghai (GitHub schedules run in UTC).
+    - cron: "0 0 * * *"
 
 permissions:
   contents: read
