@@ -21,6 +21,7 @@ const copy = {
     educationTitle: "Education", university: "Tianjin University", period: "2023 — Present",
     degree: "B.Sc. candidate in Physics", educationNote: "Department of Physics · Tianjin, China",
     publicationsTitle: "Publications", preprint: "Preprint",
+    couplingSummary: "In a two-heavy-field inflation model, aligned couplings allow mass shifts to mask a coupling change across tree-level correlators. A heavy-field loop makes the change easier to distinguish.",
     paperSummary: "A Mathematica package for tree-level cosmological correlators, based on recursive reduction and dlog-form differential equations.",
     contactTitle: "Get in touch", contactNote: "You can reach me by email.",
     footer: "Academic homepage", inspired: "Design inspired by al-folio",
@@ -38,6 +39,7 @@ const copy = {
     educationTitle: "教育经历", university: "天津大学", period: "2023 — 至今",
     degree: "物理学学士在读", educationNote: "物理系 · 中国天津",
     publicationsTitle: "论文", preprint: "预印本",
+    couplingSummary: "在含两个重场的暴胀模型中，耦合满足对齐条件时，质量变化可在树级关联函数中掩盖耦合变化。重场圈图使这一变化更容易辨识。",
     paperSummary: "基于递归约化与 dlog 形式微分方程，自动计算树级 de Sitter 宇宙学关联函数的 Mathematica 工具包。",
     contactTitle: "联系我", contactNote: "欢迎通过邮件联系。", footer: "学术主页", inspired: "设计参考 al-folio",
   },
@@ -127,6 +129,21 @@ export default function Home() {
         </section>
         <section className="academic-section" id="publications" aria-labelledby="publications-title">
           <SectionHeading index="03" id="publications-title" title={t.publicationsTitle} />
+          <article className="publication-entry">
+            <div className="publication-meta">
+              <time dateTime="2026-12-03">2026</time>
+              <span className="publication-status">{t.preprint}</span>
+            </div>
+            <div className="publication-copy">
+              <h3><a href="https://arxiv.org/abs/2612.05979" target="_blank" rel="noreferrer">Coupling identifiability in cosmological collider physics: Tree protection and loop lifting</a></h3>
+              <p className="publication-authors"><strong>Dong Zhang</strong></p>
+              <p className="publication-abstract">{t.couplingSummary}</p>
+              <div className="publication-links">
+                <a href="https://arxiv.org/abs/2612.05979" target="_blank" rel="noreferrer">arXiv:2612.05979<Arrow /></a>
+                <a href="https://arxiv.org/pdf/2612.05979" target="_blank" rel="noreferrer">PDF<Arrow /></a>
+              </div>
+            </div>
+          </article>
           <article className="publication-entry">
             <div className="publication-meta">
               <time dateTime="2026-10-20">2026</time>

@@ -2,7 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { fetchLiterature, summarizeCitations } from "./citations.mjs";
 
 // Stable INSPIRE author identifier, confirmed against the homepage and TJU email.
-const papers = await fetchLiterature("a D.Zhang.61");
+const papers = await fetchLiterature("a Dong.Zhang.1");
 const citingByPaper = [];
 for (const paper of papers) {
   citingByPaper.push(await fetchLiterature(`refersto:recid:${paper.id}`));

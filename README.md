@@ -19,7 +19,7 @@ Jekyll installation or a fork of its runtime.
   learning theory, and embodied intelligence.
 - Education with the official Tianjin University emblem.
 - Contact navigation linking directly to the contact section.
-- A visible publications section featuring the MadStree preprint, complete
+- A publications section with arXiv preprints, complete
   authorship, a bilingual summary, and arXiv / PDF links.
 - A yearly citation chart with paper count, total citations, h-index, update date,
   and links to the owner's INSPIRE and Google Scholar profiles.
@@ -64,7 +64,7 @@ GitHub Pages must use **GitHub Actions** as its build source.
 The deployment workflow also runs every Monday at 00:00 UTC (08:00 Beijing
 time; GitHub may delay scheduled runs). Before each deployment,
 `node scripts/update-citations.mjs` retrieves papers for the INSPIRE author
-identifier `D.Zhang.61`, follows all pages of their citing papers, and writes
+identifier `Dong.Zhang.1`, follows all pages of their citing papers, and writes
 `app/citations.json` for that build. Citation counts include self-citations and
 are grouped by the earliest year of each citing paper. A paper citing two of
 the author's papers contributes one citation to each. The h-index uses the
