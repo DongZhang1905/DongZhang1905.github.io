@@ -35,6 +35,10 @@ test("server-renders Dong Zhang's academic homepage", async () => {
   assert.match(html, /High-Energy Theory/);
   assert.match(html, /AI for Science/);
   assert.match(html, /Tianjin University/);
+  assert.match(html, /The Regular Algorithmic Capacity of the Binary Perceptron/);
+  assert.match(html, /<strong>Dong Zhang<\/strong>, Hao Sun/);
+  assert.match(html, /href="https:\/\/arxiv\.org\/abs\/2612\.20896"/);
+  assert.match(html, /href="https:\/\/arxiv\.org\/pdf\/2612\.20896"/);
   assert.match(html, /MadStree: automated evaluation of tree-level de Sitter correlators/);
   assert.match(html, /Jiaqi Chen, Yi-Xiao Tao, Xinyi Wang, <strong>Dong Zhang<\/strong>/);
   assert.match(html, /href="https:\/\/arxiv\.org\/abs\/2610\.28526"/);
