@@ -39,8 +39,14 @@ export default function CitationChart({ language }: { language: "en" | "zh" }) {
       <div className="citation-sources">
         <p>{zh
           ? `OpenAlex 已收录 ${data.indexed} 篇论文，被引次数和 h 指数按收录记录计算。`
-          : `Citations and h-index cover the ${data.indexed} papers indexed by OpenAlex.`}</p>
-        <p><a href={`https://api.openalex.org/works?filter=doi:${publications.map(p => "10.48550/arxiv." + p.arxiv).join("|")}&select=title,doi,cited_by_count`} target="_blank" rel="noreferrer">OpenAlex ↗</a> · <a href="https://inspirehep.net/authors/3229214" target="_blank" rel="noreferrer">INSPIRE ↗</a> · <a href="https://scholar.google.com/citations?user=ImMJNPgAAAAJ&hl=zh-CN" target="_blank" rel="noreferrer">Google Scholar ↗</a></p>
+          : `Citations and h-index cover the ${data.indexed} papers indexed by OpenAlex.`}{" "}
+          <a href={`https://api.openalex.org/works?filter=doi:${publications.map(p => "10.48550/arxiv." + p.arxiv).join("|")}&select=title,doi,cited_by_count`} target="_blank" rel="noreferrer">{zh ? "引用数据" : "Citation data"} ↗</a>
+        </p>
+        <p>
+          <a href="https://openalex.org/authors/A5159220679" target="_blank" rel="noreferrer">OpenAlex ↗</a> ·{" "}
+          <a href="https://inspirehep.net/authors/3229214" target="_blank" rel="noreferrer">INSPIRE ↗</a> ·{" "}
+          <a href="https://scholar.google.com/citations?user=ImMJNPgAAAAJ&hl=zh-CN" target="_blank" rel="noreferrer">Google Scholar ↗</a>
+        </p>
       </div>
     </div>
   );
