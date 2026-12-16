@@ -69,10 +69,12 @@ time; GitHub may delay scheduled runs). Before each deployment,
 preprint. The chart reports how many of those papers OpenAlex has indexed.
 A DOI returning HTTP 404 is checked again on the next run.
 
-The total includes self-citations and sums the OpenAlex citation counts
-across indexed papers. The h-index uses the same counts. Annual totals sum
-the corresponding OpenAlex counts by year. INSPIRE and Google Scholar
-remain available as profile links.
+The total includes self-citations. Until OpenAlex credits the citation from
+[reference 74](https://arxiv.org/html/2612.24697v1#bib.bib74) to
+arXiv:2612.20896, the chart adds it to that paper and to the 2026 total.
+The source note lists the OpenAlex count separately. Once the reference
+appears in the citing work's record and the cited paper has a positive
+count, the supplement drops out. The h-index uses the same per-paper counts.
 
 The update date records the successful retrieval date in Beijing time. Failed
 retrievals stop the deployment, retaining the previously published page and

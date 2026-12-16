@@ -38,7 +38,10 @@ test("server-renders Dong Zhang's academic homepage", async () => {
   assert.match(html, /Query Complexity and Noise Sensitivity Share a Threshold in the Binary Perceptron/);
   assert.match(html, /href="https:\/\/arxiv\.org\/abs\/2612\.24697"/);
   assert.match(html, /href="https:\/\/arxiv\.org\/pdf\/2612\.24697"/);
-  assert.match(html, /papers indexed by OpenAlex/);
+  assert.match(html, /OpenAlex indexes \d+ papers and reports \d+ citations/);
+  const stats = JSON.parse(await readFile(new URL("../app/citations.json", import.meta.url), "utf8"));
+  assert.ok(html.includes(`<dt>Citations</dt><dd>${stats.citations}</dd>`));
+  assert.equal(html.includes("2612.24697v1#bib.bib74"), stats.supplementalCitations > 0);
   assert.match(html, /href="https:\/\/openalex\.org\/authors\/A5159220679"[^>]*>OpenAlex ↗<\/a>/);
   assert.match(html, /href="https:\/\/api\.openalex\.org\/works\?filter=doi:[^"]+"[^>]*>Citation data/);
   const papers = JSON.parse(await readFile(new URL("../app/publications.json", import.meta.url), "utf8"));

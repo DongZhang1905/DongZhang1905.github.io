@@ -10,4 +10,4 @@ const updated = new Intl.DateTimeFormat("en-CA", {
 }).format(new Date());
 const summary = summarizeCitations(papers, works, updated);
 await writeFile(new URL("../app/citations.json", import.meta.url), JSON.stringify(summary, null, 2) + "\n");
-console.log(`OpenAlex: ${summary.indexed}/${papers.length} papers indexed, ${summary.citations} citations, h-index ${summary.hIndex} on ${updated}`);
+console.log(`OpenAlex indexed ${summary.indexed}/${papers.length} papers. Total citations ${summary.citations} (including ${summary.supplementalCitations} supplemental), h-index ${summary.hIndex} on ${updated}`);

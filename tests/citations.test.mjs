@@ -16,11 +16,32 @@ test("sums per-paper citations, computes h-index and includes years with zero ci
   works[0].counts_by_year.push({ year: 2026, cited_by_count: 1 });
   works[0].cited_by_count++;
   assert.deepEqual(summarizeCitations(papers, works, "2026-12-16"), {
-    updated: "2026-12-16", indexed: 2, citations: 4, hIndex: 1,
+    updated: "2026-12-16", indexed: 2, supplementalCitations: 0, citations: 4, hIndex: 1,
     years: [{ year: 2023, citations: 0 }, { year: 2024, citations: 3 }, { year: 2025, citations: 0 }, { year: 2026, citations: 1 }],
   });
   works[1] = work(papers[1], 2);
   assert.equal(summarizeCitations(papers, works, "2026-12-16").hIndex, 2);
+});
+
+test("counts reference 74 once before and after OpenAlex indexes the citation", () => {
+  const listed = ["2612.24697", "2612.20896", "2610.28526"].map(arxiv => ({ arxiv, date: "2026-12-01" }));
+  const [source, target, other] = listed.map((p, i) => ({
+    ...work(p, i === 2 ? 7 : 0), counts_by_year: [{ year: 2026, cited_by_count: i === 2 ? 7 : 0 }],
+    referenced_works: [],
+  }));
+  function check(works, supplement) {
+    const result = summarizeCitations(listed, works, "2026-12-17");
+    assert.equal(result.supplementalCitations, supplement);
+    assert.equal(result.citations, 8);
+    assert.equal(result.hIndex, 1);
+    assert.deepEqual(result.years, [{ year: 2026, citations: 8 }]);
+  }
+  check([target, other], 1);
+  check([source, target, other], 1);
+  source.referenced_works.push(target.id);
+  check([source, target, other], 1);
+  target.cited_by_count = target.counts_by_year[0].cited_by_count = 1;
+  check([source, target, other], 0);
 });
 
 test("a new preprint can be listed before its DOI is indexed", async () => {
