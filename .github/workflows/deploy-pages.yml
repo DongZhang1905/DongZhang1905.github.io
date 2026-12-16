@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Refresh INSPIRE citation statistics
+      - name: Refresh OpenAlex citation statistics
         run: node scripts/update-citations.mjs
 
       - name: Test and export

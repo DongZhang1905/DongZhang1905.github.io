@@ -1,0 +1,34 @@
+[
+  {
+    "arxiv": "2612.24697",
+    "date": "2026-12-15",
+    "title": "Query Complexity and Noise Sensitivity Share a Threshold in the Binary Perceptron",
+    "authors": "Dong Zhang, Hao Sun",
+    "en": "For the Gaussian binary perceptron, we prove that two tasks share a load threshold of about 0.7624. One is to find a solution using o(N²) adaptive exact linear measurements. The other is to select a solution that remains predictable as the noise vanishes.",
+    "zh": "我们证明，高斯二值感知机的两项任务具有相同的负载阈值，约为 0.7624。一项是用 o(N²) 次自适应精确线性测量找到解，另一项是选出一个在噪声趋于零时仍可预测的解。"
+  },
+  {
+    "arxiv": "2612.20896",
+    "date": "2026-12-13",
+    "title": "The Regular Algorithmic Capacity of the Binary Perceptron",
+    "authors": "Dong Zhang, Hao Sun",
+    "en": "We derive an exact variational formula for the regular algorithmic capacity of the zero-margin Gaussian binary perceptron. A deterministic spectral rounding algorithm raises the lower bound on the unrestricted polynomial-time capacity to 0.7624006147.",
+    "zh": "我们给出零间隔高斯二值感知机正则算法容量的精确变分公式，并用确定性谱舍入算法将一般多项式时间算法容量的下界提高到 0.7624006147。"
+  },
+  {
+    "arxiv": "2612.05979",
+    "date": "2026-12-03",
+    "title": "Coupling identifiability in cosmological collider physics: Tree protection and loop lifting",
+    "authors": "Dong Zhang",
+    "en": "In a two-heavy-field inflation model, aligned couplings allow mass shifts to mask a coupling change across tree-level correlators. A heavy-field loop makes the change easier to distinguish.",
+    "zh": "在含两个重场的暴胀模型中，耦合满足对齐条件时，质量变化可在树级关联函数中掩盖耦合变化。重场圈图使这一变化更容易辨识。"
+  },
+  {
+    "arxiv": "2610.28526",
+    "date": "2026-10-20",
+    "title": "MadStree: automated evaluation of tree-level de Sitter correlators",
+    "authors": "Jiaqi Chen, Yi-Xiao Tao, Xinyi Wang, Dong Zhang",
+    "en": "A Mathematica package for tree-level cosmological correlators, based on recursive reduction and dlog-form differential equations.",
+    "zh": "基于递归约化与 dlog 形式微分方程，自动计算树级 de Sitter 宇宙学关联函数的 Mathematica 工具包。"
+  }
+]

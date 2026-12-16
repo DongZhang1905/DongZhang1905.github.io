@@ -35,6 +35,13 @@ test("server-renders Dong Zhang's academic homepage", async () => {
   assert.match(html, /High-Energy Theory/);
   assert.match(html, /AI for Science/);
   assert.match(html, /Tianjin University/);
+  assert.match(html, /Query Complexity and Noise Sensitivity Share a Threshold in the Binary Perceptron/);
+  assert.match(html, /href="https:\/\/arxiv\.org\/abs\/2612\.24697"/);
+  assert.match(html, /href="https:\/\/arxiv\.org\/pdf\/2612\.24697"/);
+  assert.match(html, /papers indexed by OpenAlex/);
+  const papers = JSON.parse(await readFile(new URL("../app/publications.json", import.meta.url), "utf8"));
+  assert.equal(html.match(/class="publication-entry"/g).length, papers.length);
+  assert.ok(html.includes(`<dt>Papers</dt><dd>${papers.length}</dd>`));
   assert.match(html, /The Regular Algorithmic Capacity of the Binary Perceptron/);
   assert.match(html, /<strong>Dong Zhang<\/strong>, Hao Sun/);
   assert.match(html, /href="https:\/\/arxiv\.org\/abs\/2612\.20896"/);

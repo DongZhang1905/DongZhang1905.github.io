@@ -1,10 +1,11 @@
 import data from "./citations.json";
+import publications from "./publications.json";
 
 export default function CitationChart({ language }: { language: "en" | "zh" }) {
   const zh = language === "zh";
   const ceiling = Math.max(2, Math.ceil(Math.max(...data.years.map((entry) => entry.citations)) / 2) * 2);
   const rows = [
-    [zh ? "论文" : "Papers", data.papers],
+    [zh ? "论文" : "Papers", publications.length],
     [zh ? "总被引" : "Citations", data.citations],
     ["h-index", data.hIndex],
   ] as const;
@@ -36,7 +37,10 @@ export default function CitationChart({ language }: { language: "en" | "zh" }) {
         </div>
       </figure>
       <div className="citation-sources">
-        <p>{zh ? "数据来源：" : "Data source: "}<a href="https://inspirehep.net/authors/3229214" target="_blank" rel="noreferrer">INSPIRE ↗</a><span aria-hidden="true"> · </span><a href="https://scholar.google.com/citations?user=ImMJNPgAAAAJ&hl=zh-CN" target="_blank" rel="noreferrer">Google Scholar ↗</a></p>
+        <p>{zh
+          ? `OpenAlex 已收录 ${data.indexed} 篇论文，被引次数和 h 指数按收录记录计算。`
+          : `Citations and h-index cover the ${data.indexed} papers indexed by OpenAlex.`}</p>
+        <p><a href={`https://api.openalex.org/works?filter=doi:${publications.map(p => "10.48550/arxiv." + p.arxiv).join("|")}&select=title,doi,cited_by_count`} target="_blank" rel="noreferrer">OpenAlex ↗</a> · <a href="https://inspirehep.net/authors/3229214" target="_blank" rel="noreferrer">INSPIRE ↗</a> · <a href="https://scholar.google.com/citations?user=ImMJNPgAAAAJ&hl=zh-CN" target="_blank" rel="noreferrer">Google Scholar ↗</a></p>
       </div>
     </div>
   );

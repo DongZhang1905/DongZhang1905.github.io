@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-04",
-  "papers": 1,
-  "citations": 5,
+  "updated": "2026-12-16",
+  "indexed": 3,
+  "citations": 7,
   "hIndex": 1,
   "years": [
     {
       "year": 2026,
-      "citations": 5
+      "citations": 7
     }
   ]
 }
