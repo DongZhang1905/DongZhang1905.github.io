@@ -44,6 +44,15 @@ test("counts reference 74 once before and after OpenAlex indexes the citation", 
   check([source, target, other], 0);
 });
 
+test("OpenReview entries without an arXiv ID do not generate DOI requests", async () => {
+  const urls = [];
+  await fetchWorks([{ openreview: "al7TXa807t" }, ...papers], async url => {
+    urls.push(url.pathname);
+    return new Response(null, { status: 404 });
+  });
+  assert.deepEqual(urls, papers.map(p => "/works/doi:10.48550/arxiv." + p.arxiv));
+});
+
 test("a new preprint can be listed before its DOI is indexed", async () => {
   const works = await fetchWorks(papers, async url => url.pathname.endsWith(papers[0].arxiv)
     ? Response.json(work(papers[0], 7)) : new Response(null, { status: 404 }));

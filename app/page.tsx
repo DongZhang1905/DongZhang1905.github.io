@@ -21,7 +21,7 @@ const copy = {
     embodiedTitle: "Embodied Intelligence", embodiedBody: "Exploring the connection between perception, action, and learning through interaction with the physical world.",
     educationTitle: "Education", university: "Tianjin University", period: "2023 — Present",
     degree: "B.Sc. candidate in Physics", educationNote: "Department of Physics · Tianjin, China",
-    publicationsTitle: "Publications", preprint: "Preprint",
+    publicationsTitle: "Publications", preprint: "Preprint", accepted: "Accepted",
     contactTitle: "Get in touch", contactNote: "You can reach me by email.",
     footer: "Academic homepage", inspired: "Design inspired by al-folio",
   },
@@ -37,7 +37,7 @@ const copy = {
     embodiedTitle: "具身智能", embodiedBody: "探索感知、行动与学习之间的联系，以及智能如何在与物理世界的交互中形成。",
     educationTitle: "教育经历", university: "天津大学", period: "2023 — 至今",
     degree: "物理学学士在读", educationNote: "物理系 · 中国天津",
-    publicationsTitle: "论文", preprint: "预印本",
+    publicationsTitle: "论文", preprint: "预印本", accepted: "已录用",
     contactTitle: "联系我", contactNote: "欢迎通过邮件联系。", footer: "学术主页", inspired: "设计参考 al-folio",
   },
 } as const;
@@ -128,19 +128,25 @@ export default function Home() {
           <SectionHeading index="03" id="publications-title" title={t.publicationsTitle} />
           {publications.map((paper) => {
             const [before, after] = paper.authors.split("Dong Zhang");
+            const url = paper.openreview
+              ? `https://openreview.net/forum?id=${paper.openreview}`
+              : `https://arxiv.org/abs/${paper.arxiv}`;
+            const pdf = paper.openreview
+              ? `https://openreview.net/pdf?id=${paper.openreview}`
+              : `https://arxiv.org/pdf/${paper.arxiv}`;
             return (
-              <article className="publication-entry" key={paper.arxiv}>
+              <article className="publication-entry" key={url}>
                 <div className="publication-meta">
-                  <time dateTime={paper.date}>{paper.date.slice(0, 4)}</time>
-                  <span className="publication-status">{t.preprint}</span>
+                  {paper.venue ? <strong>{paper.venue}</strong> : <time dateTime={paper.date}>{paper.date.slice(0, 4)}</time>}
+                  <span className="publication-status">{paper.venue ? t.accepted : t.preprint}</span>
                 </div>
                 <div className="publication-copy">
-                  <h3><a href={`https://arxiv.org/abs/${paper.arxiv}`} target="_blank" rel="noreferrer">{paper.title}</a></h3>
+                  <h3><a href={url} target="_blank" rel="noreferrer">{paper.title}</a></h3>
                   <p className="publication-authors">{before}<strong>Dong Zhang</strong>{after}</p>
                   <p className="publication-abstract">{paper[language]}</p>
                   <div className="publication-links">
-                    <a href={`https://arxiv.org/abs/${paper.arxiv}`} target="_blank" rel="noreferrer">{`arXiv:${paper.arxiv}`}<Arrow /></a>
-                    <a href={`https://arxiv.org/pdf/${paper.arxiv}`} target="_blank" rel="noreferrer">PDF<Arrow /></a>
+                    <a href={url} target="_blank" rel="noreferrer">{paper.openreview ? "OpenReview" : `arXiv:${paper.arxiv}`}<Arrow /></a>
+                    <a href={pdf} target="_blank" rel="noreferrer">PDF<Arrow /></a>
                   </div>
                 </div>
               </article>

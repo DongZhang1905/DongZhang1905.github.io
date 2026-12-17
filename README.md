@@ -19,8 +19,8 @@ Jekyll installation or a fork of its runtime.
   learning theory, and embodied intelligence.
 - Education with the official Tianjin University emblem.
 - Contact navigation linking directly to the contact section.
-- A publications section with arXiv preprints, complete
-  authorship, a bilingual summary, and arXiv / PDF links.
+- A publications section with accepted papers and arXiv preprints, complete
+  authorship, bilingual summaries, and OpenReview or arXiv links.
 - A yearly citation chart with paper count, total citations, h-index, update date,
   OpenAlex coverage, and links to OpenAlex, INSPIRE and Google Scholar.
 - Responsive navigation and layouts for desktop and mobile.
@@ -65,8 +65,8 @@ The deployment workflow also runs daily at 00:00 UTC (08:00 Beijing
 time; GitHub may delay scheduled runs). Before each deployment,
 `node scripts/update-citations.mjs` looks up each preprint in
 `app/publications.json` by its arXiv DOI in OpenAlex and writes
-`app/citations.json` for that build. The paper count includes every listed
-preprint. The chart reports how many of those papers OpenAlex has indexed.
+`app/citations.json` for that build. The paper count includes every listed paper. OpenReview entries without an
+arXiv ID count toward this total but are excluded from DOI lookups.
 A DOI returning HTTP 404 is checked again on the next run.
 
 The total includes self-citations. Until OpenAlex credits the citation from

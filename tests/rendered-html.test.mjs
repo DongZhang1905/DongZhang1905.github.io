@@ -35,6 +35,12 @@ test("server-renders Dong Zhang's academic homepage", async () => {
   assert.match(html, /High-Energy Theory/);
   assert.match(html, /AI for Science/);
   assert.match(html, /Tianjin University/);
+  assert.match(html, /ICLR 2027<\/strong>.*?Accepted<\/span>/s);
+  assert.ok(html.includes("Finite Teaching, Infinite Horizons: Sharp Guarantees for Min-Aggregation"));
+  assert.ok(html.includes("<strong>Dong Zhang</strong>, Yukun Li"));
+  assert.ok(html.includes('href="https://openreview.net/forum?id=al7TXa807t"'));
+  assert.ok(html.includes('href="https://openreview.net/pdf?id=al7TXa807t"'));
+  assert.doesNotMatch(html, /arxiv\.undefined|arxiv\.org\/(?:pdf|abs)\/undefined/);
   assert.match(html, /Query Complexity and Noise Sensitivity Share a Threshold in the Binary Perceptron/);
   assert.match(html, /href="https:\/\/arxiv\.org\/abs\/2612\.24697"/);
   assert.match(html, /href="https:\/\/arxiv\.org\/pdf\/2612\.24697"/);

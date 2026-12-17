@@ -1,5 +1,5 @@
 export async function fetchWorks(papers, fetcher = fetch) {
-  const dois = papers.map(p => "10.48550/arxiv." + p.arxiv);
+  const dois = papers.filter(p => p.arxiv).map(p => "10.48550/arxiv." + p.arxiv);
   if (new Set(dois).size !== dois.length) throw new Error("Duplicate arXiv ID");
   const works = [];
   for (const doi of dois) {

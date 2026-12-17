@@ -1,5 +1,14 @@
 [
   {
+    "openreview": "al7TXa807t",
+    "venue": "ICLR 2027",
+    "date": "2027",
+    "title": "Finite Teaching, Infinite Horizons: Sharp Guarantees for Min-Aggregation",
+    "authors": "Dong Zhang, Yukun Li",
+    "en": "We show that two carefully chosen node labels suffice to verify exact Bellman–Ford execution at a fixed depth in nonnegative, bias-free min-aggregation networks. For fixed, normalized shared connections, we determine how much the error can grow when the network runs for arbitrarily many steps.",
+    "zh": "我们证明，对权重非负、无偏置的最小聚合网络，只需核对两个精心选取的节点标签，就能判断网络能否在给定步数下对所有图准确执行 Bellman–Ford 算法。当各步共享固定的归一化连接时，我们还给出网络运行任意多步后误差的最坏放大倍数。"
+  },
+  {
     "arxiv": "2612.24697",
     "date": "2026-12-15",
     "title": "Query Complexity and Noise Sensitivity Share a Threshold in the Binary Perceptron",
