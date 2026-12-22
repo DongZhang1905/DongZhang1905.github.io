@@ -1,13 +1,22 @@
 {
-  "updated": "2026-12-17",
-  "indexed": 3,
-  "supplementalCitations": 1,
-  "citations": 8,
-  "hIndex": 1,
+  "updated": "2026-12-22",
+  "indexed": 4,
+  "supplementalCitations": 2,
+  "supplementalSources": [
+    {
+      "url": "https://hexagonmath.org/pdf/2612.05883v1#page=46",
+      "references": [
+        "42",
+        "43"
+      ]
+    }
+  ],
+  "citations": 10,
+  "hIndex": 2,
   "years": [
     {
       "year": 2026,
-      "citations": 8
+      "citations": 10
     }
   ]
 }

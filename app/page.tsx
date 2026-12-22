@@ -42,6 +42,24 @@ const copy = {
   },
 } as const;
 
+function publicationLinks(paper: (typeof publications)[number]) {
+  if (paper.openreview) return {
+    label: "OpenReview",
+    url: `https://openreview.net/forum?id=${paper.openreview}`,
+    pdf: `https://openreview.net/pdf?id=${paper.openreview}`,
+  };
+  if (paper.hexagon) return {
+    label: `Hexagon ${paper.hexagon}`,
+    url: `https://hexagonmath.org/${paper.hexagon}`,
+    pdf: `https://hexagonmath.org/pdf/${paper.hexagon}`,
+  };
+  return {
+    label: `arXiv:${paper.arxiv}`,
+    url: `https://arxiv.org/abs/${paper.arxiv}`,
+    pdf: `https://arxiv.org/pdf/${paper.arxiv}`,
+  };
+}
+
 export default function Home() {
   const [language, setLanguage] = useState<Language>("en");
   const [dark, setDark] = useState(false);
@@ -128,12 +146,7 @@ export default function Home() {
           <SectionHeading index="03" id="publications-title" title={t.publicationsTitle} />
           {publications.map((paper) => {
             const [before, after] = paper.authors.split("Dong Zhang");
-            const url = paper.openreview
-              ? `https://openreview.net/forum?id=${paper.openreview}`
-              : `https://arxiv.org/abs/${paper.arxiv}`;
-            const pdf = paper.openreview
-              ? `https://openreview.net/pdf?id=${paper.openreview}`
-              : `https://arxiv.org/pdf/${paper.arxiv}`;
+            const { label, url, pdf } = publicationLinks(paper);
             return (
               <article className="publication-entry" key={url}>
                 <div className="publication-meta">
@@ -145,7 +158,7 @@ export default function Home() {
                   <p className="publication-authors">{before}<strong>Dong Zhang</strong>{after}</p>
                   <p className="publication-abstract">{paper[language]}</p>
                   <div className="publication-links">
-                    <a href={url} target="_blank" rel="noreferrer">{paper.openreview ? "OpenReview" : `arXiv:${paper.arxiv}`}<Arrow /></a>
+                    <a href={url} target="_blank" rel="noreferrer">{label}<Arrow /></a>
                     <a href={pdf} target="_blank" rel="noreferrer">PDF<Arrow /></a>
                   </div>
                 </div>

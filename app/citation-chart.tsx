@@ -3,6 +3,8 @@ import publications from "./publications.json";
 
 export default function CitationChart({ language }: { language: "en" | "zh" }) {
   const zh = language === "zh";
+  const sources: { url: string; references: string[] }[] = data.supplementalSources;
+  const extra = data.supplementalCitations;
   const ceiling = Math.max(2, Math.ceil(Math.max(...data.years.map((entry) => entry.citations)) / 2) * 2);
   const rows = [
     [zh ? "论文" : "Papers", publications.length],
@@ -40,10 +42,17 @@ export default function CitationChart({ language }: { language: "en" | "zh" }) {
         <p>{zh
           ? `OpenAlex 已收录 ${data.indexed} 篇论文，记录了 ${data.citations - data.supplementalCitations} 次引用。`
           : `OpenAlex indexes ${data.indexed} papers and reports ${data.citations - data.supplementalCitations} citations. `}
-          {data.supplementalCitations > 0 && <>
-            {zh ? "总数另含 " : "The total also includes "}
-            <a href="https://arxiv.org/html/2612.24697v1#bib.bib74" target="_blank" rel="noreferrer">{zh ? "1 次自引" : "one self-citation"} ↗</a>
-            {zh ? "。" : ". "}
+          {extra > 0 && <>
+            {zh ? `总数另含 ${extra} 次自引（` : `The total also includes ${extra} self-citation${extra === 1 ? "" : "s"} (`}
+            {sources.map(({ url, references }, index) => (
+              <span key={url}>
+                {index > 0 && " · "}
+                <a href={url} target="_blank" rel="noreferrer">
+                  {zh ? "文献 " : references.length === 1 ? "ref. " : "refs. "}{references.join(zh ? "、" : ", ")} ↗
+                </a>
+              </span>
+            ))}
+            {zh ? "）。" : "). "}
           </>}
           <a href={`https://api.openalex.org/works?filter=doi:${publications.filter(p => p.arxiv).map(p => "10.48550/arxiv." + p.arxiv).join("|")}&select=title,doi,cited_by_count`} target="_blank" rel="noreferrer">{zh ? "引用数据" : "Citation data"} ↗</a>
         </p>

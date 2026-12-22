@@ -40,14 +40,23 @@ test("server-renders Dong Zhang's academic homepage", async () => {
   assert.ok(html.includes("<strong>Dong Zhang</strong>, Yukun Li"));
   assert.ok(html.includes('href="https://openreview.net/forum?id=al7TXa807t"'));
   assert.ok(html.includes('href="https://openreview.net/pdf?id=al7TXa807t"'));
-  assert.doesNotMatch(html, /arxiv\.undefined|arxiv\.org\/(?:pdf|abs)\/undefined/);
+  assert.doesNotMatch(html, /arxiv\.undefined|arxiv\.org\/(?:pdf|abs)\/undefined|arxiv\.org\/(?:pdf|abs)\/2612\.05883/);
+  const capacity = html.match(/<article class="publication-entry">.*?<\/article>/gs)
+    .find(entry => entry.includes("Storage Capacity and Counting Entropy of the Binary Perceptron at Every Real Margin"));
+  assert.match(capacity, /Preprint/);
+  assert.match(capacity, /class="publication-authors"><strong>Dong Zhang<\/strong><\/p>/);
+  assert.ok(capacity.includes('href="https://hexagonmath.org/2612.05883v1"'));
+  assert.ok(capacity.includes('href="https://hexagonmath.org/pdf/2612.05883v1"'));
   assert.match(html, /Query Complexity and Noise Sensitivity Share a Threshold in the Binary Perceptron/);
   assert.match(html, /href="https:\/\/arxiv\.org\/abs\/2612\.24697"/);
   assert.match(html, /href="https:\/\/arxiv\.org\/pdf\/2612\.24697"/);
   assert.match(html, /OpenAlex indexes \d+ papers and reports \d+ citations/);
   const stats = JSON.parse(await readFile(new URL("../app/citations.json", import.meta.url), "utf8"));
   assert.ok(html.includes(`<dt>Citations</dt><dd>${stats.citations}</dd>`));
-  assert.equal(html.includes("2612.24697v1#bib.bib74"), stats.supplementalCitations > 0);
+  assert.ok(html.includes(`<dt>h-index</dt><dd>${stats.hIndex}</dd>`));
+  for (const url of ["https://arxiv.org/html/2612.24697v1#bib.bib74", "https://hexagonmath.org/pdf/2612.05883v1#page=46"]) {
+    assert.equal(html.includes(`href="${url}"`), stats.supplementalSources.some(source => source.url === url));
+  }
   assert.match(html, /href="https:\/\/openalex\.org\/authors\/A5159220679"[^>]*>OpenAlex ↗<\/a>/);
   assert.match(html, /href="https:\/\/api\.openalex\.org\/works\?filter=doi:[^"]+"[^>]*>Citation data/);
   const papers = JSON.parse(await readFile(new URL("../app/publications.json", import.meta.url), "utf8"));

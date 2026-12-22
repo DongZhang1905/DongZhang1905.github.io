@@ -19,8 +19,8 @@ Jekyll installation or a fork of its runtime.
   learning theory, and embodied intelligence.
 - Education with the official Tianjin University emblem.
 - Contact navigation linking directly to the contact section.
-- A publications section with accepted papers and arXiv preprints, complete
-  authorship, bilingual summaries, and OpenReview or arXiv links.
+- A publications section with accepted papers and preprints, complete
+  authorship, bilingual summaries, and links to OpenReview, Hexagon or arXiv.
 - A yearly citation chart with paper count, total citations, h-index, update date,
   OpenAlex coverage, and links to OpenAlex, INSPIRE and Google Scholar.
 - Responsive navigation and layouts for desktop and mobile.
@@ -63,18 +63,20 @@ GitHub Pages must use **GitHub Actions** as its build source.
 
 The deployment workflow also runs daily at 00:00 UTC (08:00 Beijing
 time; GitHub may delay scheduled runs). Before each deployment,
-`node scripts/update-citations.mjs` looks up each preprint in
-`app/publications.json` by its arXiv DOI in OpenAlex and writes
-`app/citations.json` for that build. The paper count includes every listed paper. OpenReview entries without an
-arXiv ID count toward this total but are excluded from DOI lookups.
-A DOI returning HTTP 404 is checked again on the next run.
+`node scripts/update-citations.mjs` reads `app/publications.json`, queries
+OpenAlex and writes `app/citations.json` for that build. The paper count
+includes every listed paper. The script looks up arXiv preprints by DOI
+and matches Hexagon preprints by title and author list. OpenReview-only
+entries skip DOI lookup. The next run retries unindexed preprints.
 
-The total includes self-citations. Until OpenAlex credits the citation from
-[reference 74](https://arxiv.org/html/2612.24697v1#bib.bib74) to
-arXiv:2612.20896, the chart adds it to that paper and to the 2026 total.
-The source note lists the OpenAlex count separately. Once the reference
-appears in the citing work's record and the cited paper has a positive
-count, the supplement drops out. The h-index uses the same per-paper counts.
+The totals and h-index include self-citations. The `selfCitations` field
+maps verified reference numbers to the cited arXiv IDs. These include
+[reference 74](https://arxiv.org/html/2612.24697v1#bib.bib74) and
+[references 42 and 43](https://hexagonmath.org/pdf/2612.05883v1#page=46).
+The script adds each missing citation to its target paper and the citing
+year. It removes that supplement once OpenAlex lists the reference and
+the target's annual count covers it. The chart links to the references
+still being added separately.
 
 The update date records the successful retrieval date in Beijing time. Failed
 retrievals stop the deployment, retaining the previously published page and
